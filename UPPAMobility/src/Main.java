@@ -26,7 +26,7 @@ public class Main {
 
         Bike b1 = new Bike ("B -110 ") ;
         Bike b2 = new ElectricBike ("EB -201 ", 50) ;
-        ElectricBike b3 = new ElectricBike ("EB -202 ", 5) ;
+        Bike b3 = new ElectricBike ("EB -202 ", 5) ;
 
         System.out.println("le velo "+ b1 +" est emprintable :"+ b1.canBeRented());
         System.out.println("le velo "+ b2 +" est emprintable :"+ b2.canBeRented());
