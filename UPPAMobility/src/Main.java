@@ -1,4 +1,6 @@
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import mobility.Bike;
 import mobility.ElectricBike;
@@ -32,9 +34,17 @@ public class Main {
         System.out.println("le velo "+ b2 +" est emprintable :"+ b2.canBeRented());
         System.out.println("le velo "+ b3 +" est emprintable :"+ b3.canBeRented());
 
+        List<Bike> bikes =new ArrayList<>();
+        bikes.add(b1);
+        bikes.add(b2);
+        bikes.add(b3);
+
+        for (Bike b : bikes) {
+                System.out.println(b.getId() + ":" + b.canBeRented());
+        }
 
 
-        campusNord.addBike(b104);
+       /* campusNord.addBike(b104);
         System.out.println(b104.getId() + " initially at " + campusNord.getName()
                 + ": " + campusNord.containsBike(b104));
 
@@ -58,6 +68,6 @@ public class Main {
                 + " at " + rental.getReturnTime().toLocalTime());
         System.out.println("Rental active: " + rental.isActive());
         System.out.println(b104.getId() + " now at " + bibliotheque.getName()
-                + ": " + bibliotheque.containsBike(b104));
-    }
+                + ": " + bibliotheque.containsBike(b104));*/
+    } 
 }
