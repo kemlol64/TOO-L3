@@ -13,6 +13,7 @@ public class MobilityService {
         Rental rental = new Rental(user, bike, startTime);
         station.removeBike(bike);
         bike.markRented();
+        System.out.println("velo" + bike.getId() + "a bien ete rented");
         return rental;
     }
 
@@ -29,5 +30,7 @@ public class MobilityService {
         rental.finish(returnTime);
         station.addBike(rental.getBike());
         rental.getBike().markReturned();
+        System.out.println("velo" + rental.getBike().getId() + "a bien ete rendue a la station :" + station);
+
     }
 }
