@@ -3,7 +3,7 @@ import java.time.LocalDateTime;
 public class MobilityService {
 
     public Rental rentBike(User user, Bike bike, Station station, LocalDateTime startTime) {
-        if (!bike.isAvailable()) {
+        if (!bike.canBeRented()) {
             throw new IllegalStateException("Bike is not available");
         }
         if (!station.containsBike(bike)) {
