@@ -14,7 +14,7 @@ public class Main {
     public static void main(String[] args) {
         Station campusNord = new Station("Campus Nord", 5);
         Station bibliotheque = new Station("Bibliotheque", 5);
-        Station station2 = new Station("Campus sud", 1);
+        Station station2 = new Station("Campus sud", 5);
 
         User alice = new User("U-1", "Alice");
         User messi = new User("U-10", "messi");
@@ -23,51 +23,35 @@ public class Main {
         Bike b105 = new Bike("B-105");
         Bike b106 = new Bike("B-106");
 
-        //station2.addBike(b106);
-        //station2.addBike(b104);
-
         Bike b1 = new Bike ("B -110 ") ;
         Bike b2 = new ElectricBike ("EB -201 ", 50) ;
         Bike b3 = new ElectricBike ("EB -202 ", 5) ;
+        Bike b4 = new ElectricBike ("EB -204 ", 10) ;
+
 
         System.out.println("le velo "+ b1 +" est emprintable :"+ b1.canBeRented());
-        System.out.println("le velo "+ b2 +" est emprintable :"+ b2.canBeRented());
-        System.out.println("le velo "+ b3 +" est emprintable :"+ b3.canBeRented());
-
         List<Bike> bikes =new ArrayList<>();
         bikes.add(b1);
         bikes.add(b2);
         bikes.add(b3);
 
-        for (Bike b : bikes) {
-                System.out.println(b.getId() + ":" + b.canBeRented());
-        }
-
-
-       /* campusNord.addBike(b104);
-        System.out.println(b104.getId() + " initially at " + campusNord.getName()
-                + ": " + campusNord.containsBike(b104));
+        //station2.addBike(b106);
+        bibliotheque.addBike(b104);
+        bibliotheque.addBike(b2);
+        bibliotheque.addBike(b4);
+        bibliotheque.addBike(b3);
 
         MobilityService service = new MobilityService();
+        Rental rental = service.rentBike(messi, b2, bibliotheque, LocalDateTime.now());
+        service.returnBike(rental, station2, LocalDateTime.now());
 
-        LocalDateTime start = LocalDateTime.of(2026, 10, 12, 9, 0);
-        LocalDateTime end = LocalDateTime.of(2026, 10, 12, 11, 30);
+        Rental rentalbatterie10 = service.rentBike(messi, b4, bibliotheque, LocalDateTime.now());
+        service.returnBike(rentalbatterie10, station2, LocalDateTime.now());
 
-        Rental rental = service.rentBike(alice, b104, campusNord, start);
-        //Rental rental2 = service.rentBike(messi, b104, campusNord, start);
+        
+        Rental rentalbatterie5 = service.rentBike(messi, b3, bibliotheque, LocalDateTime.now());
+        service.returnBike(rentalbatterie5, station2, LocalDateTime.now());
 
-        System.out.println(rental.getUser().getName() + " rents "
-                + rental.getBike().getId() + " at " + rental.getStartTime().toLocalTime());
-        System.out.println(b104.getId() + " available: " + b104.isAvailable());
-        System.out.println(b104.getId() + " still at " + campusNord.getName()
-                + ": " + campusNord.containsBike(b104));
-
-        service.returnBike(rental, bibliotheque, end);
-        System.out.println(rental.getUser().getName() + " returns "
-                + rental.getBike().getId() + " at " + bibliotheque.getName()
-                + " at " + rental.getReturnTime().toLocalTime());
-        System.out.println("Rental active: " + rental.isActive());
-        System.out.println(b104.getId() + " now at " + bibliotheque.getName()
-                + ": " + bibliotheque.containsBike(b104));*/
+        
     } 
 }
