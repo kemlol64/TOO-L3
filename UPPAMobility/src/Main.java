@@ -42,16 +42,27 @@ public class Main {
         bibliotheque.addBike(b3);
 
         MobilityService service = new MobilityService();
-        Rental rental = service.rentBike(messi, b2, bibliotheque, LocalDateTime.now());
+        List <Rental> rentals= new ArrayList<>();
+
+        //Test la diponibilte des velo et possibilite de leurs location avant et apres la location
+        System.out.println("est ce que la station concernee contient le bike = " + bibliotheque.containsBike(b3));
+        System.out.println("nombre de locations actives :" + rentals.size());
+        Rental rental = service.rentBike(messi, b3, bibliotheque, LocalDateTime.now());
+        System.out.println("est ce que la station concernee contient le bike = " + bibliotheque.containsBike(b3));
+        System.out.println("nombre de locations actives :" + rentals.size());
+        System.out.println("le bike "+rental.getBike().getId()+" est :" + rental.getBike().canBeRented());
+        rentals.add(rental);
         service.returnBike(rental, station2, LocalDateTime.now());
 
         Rental rentalbatterie10 = service.rentBike(messi, b4, bibliotheque, LocalDateTime.now());
+        rentals.add(rentalbatterie10);
         service.returnBike(rentalbatterie10, station2, LocalDateTime.now());
 
         
-        Rental rentalbatterie5 = service.rentBike(messi, b3, bibliotheque, LocalDateTime.now());
+        Rental rentalbatterie5 = service.rentBike(messi, b2, bibliotheque, LocalDateTime.now());
+        rentals.add(rentalbatterie5);
         service.returnBike(rentalbatterie5, station2, LocalDateTime.now());
 
-        
+
     } 
 }
