@@ -106,6 +106,13 @@ public class MobilityServiceTest {
         assertTrue(Bibliotheque.containsBike(bike104));
     }
 
+    @Test 
+    void BikeIsAvailableAgainAfterReturnBike(){
+        Rental location=service.rentBike(Alice,bike104,campusNord,LocalDateTime.now());
+        service.returnBike(location, Bibliotheque, LocalDateTime.of(2026, 12, 25, 14, 30, 0));
+        assertTrue(bike104.canBeRented());
+    }
+
 
 
 
