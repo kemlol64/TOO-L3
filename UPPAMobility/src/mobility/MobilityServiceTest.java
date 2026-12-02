@@ -16,7 +16,9 @@ public class MobilityServiceTest {
     Bike bike104;
     Bike bike105;
     Bike bike106;
+    Bike ElecBike50;
     MobilityService service;
+
     @BeforeEach 
     void SetUp(){
         Alice = new User("User-001","Alice");
@@ -24,10 +26,12 @@ public class MobilityServiceTest {
         bike104 = new Bike("B-104");
         bike105 = new Bike("B-105");
         bike106 = new Bike("B-106");
+        ElecBike50 = new ElectricBike("EB-050", 50);
         service = new MobilityService();
         campusNord.addBike(bike104);
         campusNord.addBike(bike105);
         campusNord.addBike(bike106);
+        campusNord.addBike(ElecBike50);
     }
 
     @Test 
@@ -39,7 +43,7 @@ public class MobilityServiceTest {
         assertTrue(campusNord.containsBike(bike105) && campusNord.containsBike(bike106));
     }
 
-        @Test 
+    @Test 
     void BikeInStationBeforeRentNotAfter (){
         assertTrue(campusNord.containsBike(bike104));
 
@@ -48,7 +52,7 @@ public class MobilityServiceTest {
         assertFalse(campusNord.containsBike(bike104));
     }
 
-        @Test 
+    @Test 
     void BikeCanBeRentedBeforeRentNotAfter (){
         assertTrue(bike104.canBeRented());
 
@@ -63,6 +67,16 @@ public class MobilityServiceTest {
         assertTrue(location.getUser()==Alice);
         assertTrue(location.getBike()==bike104);
         assertTrue(location.isActive());
+    }
+
+    @Test 
+    void ElectricBikeRentSucced(){
+        Rental ElectricLocation=service.rentBike(Alice,ElecBike50,campusNord,LocalDateTime.now());
+        assertFalse(campusNord.containsBike(ElecBike50));
+        assertFalse(ElecBike50.canBeRented());
+        assertTrue(ElectricLocation.getUser()==Alice);
+        assertTrue(ElectricLocation.getBike()==ElecBike50);
+        assertTrue(ElectricLocation.isActive());
     }
 
 }
