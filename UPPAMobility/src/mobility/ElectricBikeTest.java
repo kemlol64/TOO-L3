@@ -8,6 +8,12 @@ Bike bike = new ElectricBike("EB-201", 10);
 assertTrue(bike.canBeRented());
 }
 
+@Test
+void invalideBatterieValueInConstructor(){
+    assertThrows(IllegalArgumentException.class,() -> new ElectricBike("EB-NEG", -1));
+    assertThrows(IllegalArgumentException.class,() -> new ElectricBike("EB-NEG", 150));
+}
+
 @Test 
 void batteryAtFiveCannotBeRented(){
     Bike fivePercentBike= new ElectricBike("EB-005", 5);
