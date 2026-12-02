@@ -1,8 +1,12 @@
 package mobility;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 
@@ -51,6 +55,14 @@ public class MobilityServiceTest {
         service.rentBike(Alice,bike104,campusNord,LocalDateTime.now());
 
         assertFalse(bike104.canBeRented());
+    }
+
+    @Test 
+    void ActiveRentalCreated () {
+        Rental location=service.rentBike(Alice,bike104,campusNord,LocalDateTime.now());
+        assertTrue(location.getUser()==Alice);
+        assertTrue(location.getBike()==bike104);
+        assertTrue(location.isActive());
     }
 
 }
