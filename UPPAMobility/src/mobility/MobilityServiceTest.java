@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 public class MobilityServiceTest {
     User Alice;
     Station campusNord;
+    Station Bibliotheque;
     Bike bike104;
     Bike bike105;
     Bike bike106;
@@ -23,6 +24,7 @@ public class MobilityServiceTest {
     void SetUp(){
         Alice = new User("User-001","Alice");
         campusNord = new Station("Campus-Nord", 5);
+        Bibliotheque =new Station("Bibliotheque", 3);
         bike104 = new Bike("B-104");
         bike105 = new Bike("B-105");
         bike106 = new Bike("B-106");
@@ -33,6 +35,8 @@ public class MobilityServiceTest {
         campusNord.addBike(bike106);
         campusNord.addBike(ElecBike50);
     }
+
+    //TEST SUR LA PARTIE EMPREINT D'UN VELO
 
     @Test 
     void OtherBikesStatusNotChangedAfterRent (){
@@ -78,5 +82,16 @@ public class MobilityServiceTest {
         assertTrue(ElectricLocation.getBike()==ElecBike50);
         assertTrue(ElectricLocation.isActive());
     }
+
+    // TEST SUR LA PARTIE RESTITUTION D'UN VELO
+
+    @Test 
+    void locationTermineApresLeReturn(){
+        Rental location=service.rentBike(Alice,bike104,campusNord,LocalDateTime.now());
+        service.returnBike(location, Bibliotheque, LocalDateTime.now());
+        assertFalse(location.isActive());
+    }
+
+
 
 }
