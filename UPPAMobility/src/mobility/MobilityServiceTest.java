@@ -92,11 +92,18 @@ public class MobilityServiceTest {
         assertFalse(location.isActive());
     }
 
-        @Test 
+    @Test 
     void LaDateDeReturnBikeEqualsLaDateFournie(){
         Rental location=service.rentBike(Alice,bike104,campusNord,LocalDateTime.now());
         service.returnBike(location, Bibliotheque, LocalDateTime.of(2026, 12, 25, 14, 30, 0));
         assertEquals(location.getReturnTime(),LocalDateTime.of(2026, 12, 25, 14, 30, 0));
+    }
+
+    @Test 
+    void BikeEstPresentDansLaStationArrive(){
+        Rental location=service.rentBike(Alice,bike104,campusNord,LocalDateTime.now());
+        service.returnBike(location, Bibliotheque, LocalDateTime.of(2026, 12, 25, 14, 30, 0));
+        Bibliotheque.containsBike(ElecBike50);
     }
 
 
